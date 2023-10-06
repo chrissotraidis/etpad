@@ -7617,12 +7617,6 @@ msgstr ""
 msgid "Coordinates Only"
 msgstr ""
 
-msgid "Screenshot"
-msgstr "Скриншот"
-
-msgid "Coordinates Only"
-msgstr ""
-
 msgid "Fireteam Overlay"
 msgstr ""
 
