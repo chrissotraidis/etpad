@@ -26,7 +26,6 @@ import java.util.HashMap;
 
 public class SetupUIPositionActivity extends AppCompatActivity {
 
-
 	private static final String PREFS_NAME = "ComponentPrefs";
 	private static final String COMPONENT_MAP_KEY = "componentMap";
 	private HashMap<String, ComponentManager.ComponentData> componentMap = new HashMap<>();
