@@ -1,36 +1,24 @@
-<h1 align="center">ETPad</h1>
+# ETPad
 
 <p align="center">
-  <strong>Wolfenstein: Enemy Territory, native on iPad.</strong><br>
-  The classic objective-based WWII shooter on iPad and Apple silicon Mac, built on ET: Legacy. Join live servers,
-  practice against bots offline, and play with touch, an Xbox or PlayStation controller, or keyboard and mouse.
-  The original game data is free and downloads inside the app.
+  <img src="apple/ios/Host/Assets.xcassets/AppIcon.appiconset/icon-1024.png" width="128" height="128" alt="ETPad app icon">
 </p>
 
 <p align="center">
-  <a href="https://github.com/chrissotraidis/etpad/releases/latest"><img alt="Release 0.1.1 preview" src="https://img.shields.io/badge/release-0.1.1%20preview-FF9F0A"></a>
-  <img alt="iPadOS 16 or later" src="https://img.shields.io/badge/iPadOS-16%2B-0A84FF?logo=apple">
+  <img alt="iPadOS 16+" src="https://img.shields.io/badge/iPadOS-16%2B-0A84FF?logo=apple">
   <img alt="Apple silicon Mac" src="https://img.shields.io/badge/Mac-Apple%20silicon-0A84FF?logo=apple">
-  <img alt="ET: Legacy 2.86.2" src="https://img.shields.io/badge/ET%3A%20Legacy-2.86.2-B22222">
-  <img alt="Native ARM64" src="https://img.shields.io/badge/runtime-native%20ARM64-30D158">
-  <img alt="Renderer: Metal through ANGLE" src="https://img.shields.io/badge/renderer-Metal%20(ANGLE)-5E5CE6">
+  <img alt="Renderer: Metal through ANGLE" src="https://img.shields.io/badge/renderer-Metal%20via%20ANGLE-5E5CE6">
+  <img alt="Source port of ET: Legacy 2.86.2" src="https://img.shields.io/badge/game%20code-ET%3A%20Legacy%202.86.2%20source%20port-FF9F0A">
+  <img alt="Preview" src="https://img.shields.io/badge/status-preview-FFD60A">
   <img alt="Free game data downloads in the app" src="https://img.shields.io/badge/game%20data-free%20in--app%20download-8E8E93">
-  <a href="COPYING.txt"><img alt="License: GPLv3" src="https://img.shields.io/badge/license-GPLv3-8E8E93"></a>
-  <a href="https://github.com/chrissotraidis/padmint"><img alt="Build with PadMint" src="https://img.shields.io/badge/PadMint-build%20your%20own-3EB489"></a>
+  <a href="https://github.com/chrissotraidis/padmint"><img alt="Build ETPad with PadMint" src="https://img.shields.io/badge/PadMint-build%20your%20own-3EB489"></a>
   <a href="https://discord.gg/xwHfUD2bxW"><img alt="Join the community on Discord" src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&amp;logoColor=white"></a>
 </p>
 
-<p align="center">
-  <a href="#get-etpad"><strong>Get ETPad</strong></a> ·
-  <a href="#controls">Controls</a> ·
-  <a href="#a-look-around">Screenshots</a> ·
-  <a href="#status">Status</a> ·
-  <a href="#frequently-asked-questions">FAQ</a>
-</p>
-
-<p align="center">
-  <img src="docs/readme/hero-launcher.jpg" alt="The ETPad launcher on iPad: Play Online, Practice with Bots and Main Menu over wartime poster art" width="920">
-</p>
+**Wolfenstein: Enemy Territory on iPad and Apple silicon Mac, built on ET: Legacy.**
+Join live servers, practice against bots offline, and play with touch, an Xbox
+or PlayStation controller, or keyboard and mouse. The original game data is free
+and downloads inside the app.
 
 ETPad is an unofficial Apple port of [ET: Legacy](https://www.etlegacy.com/),
 the open-source continuation of Splash Damage and id Software's
@@ -38,147 +26,72 @@ Wolfenstein: Enemy Territory. The ET: Legacy 2.86.2 engine, Legacy mod and
 network protocol are kept, so ETPad plays on the same public servers as
 desktop players. ETPad adds what an iPad needs: a native launcher, a live server
 browser, touch controls designed around ET's HUD, controller, keyboard and mouse
-handoff, offline bots, in-app game data download and external displays.
+handoff, offline bots, in-app game data download and external displays. Apple
+integration uses SDL, GL4ES, ANGLE, Omni-bot and optional MoltenVK, and adapts
+components from UTP, TribesPad, GoldenPad and SunPad. See
+[screenshots](docs/SCREENSHOTS.md).
 
 > [!NOTE]
-> **ETPad 0.1.0 is out.** [Download it](https://github.com/chrissotraidis/etpad/releases/latest),
-> build your own copy with [PadMint](https://github.com/chrissotraidis/padmint),
-> or build from source. It's an early preview: it installs and plays on a
-> physical iPad Pro, with bot rounds and public servers. Long sessions, every
-> controller family, keyboard and trackpad, and external displays still need
-> more testing on real hardware. [Tell us how it goes.](https://github.com/chrissotraidis/etpad/issues/new/choose)
-
-## Highlights
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/readme/touch-oasis.jpg" alt="Oasis warmup on iPad with the invisible movement stick, the FIRE button and the inner and outer rings of touch controls"></td>
-    <td width="50%"><img src="docs/readme/whos-playing.jpg" alt="The Who's Playing Now server list with live ET: Legacy servers, maps, player and bot counts and ping"></td>
-  </tr>
-  <tr>
-    <td valign="top"><strong>Built for thumbs.</strong> Your left thumb moves with an invisible stick that appears under it, and your right thumb aims. FIRE sits under your right thumb, with jump, reload, crouch and the rest in rings around it, clear of ET's health and ammo HUD.</td>
-    <td valign="top"><strong>Real servers, right now.</strong> <strong>Play Online</strong> asks the official masters and lists live ET: Legacy servers with players, bots, map and ping. Tap to join; maps download on first join.</td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/readme/command-map.jpg" alt="ET's command map and player setup on Oasis, ready to pick a team and class"></td>
-    <td width="50%"><img src="docs/readme/mac-battery.jpg" alt="Battery on a public server in the Apple silicon Mac build"></td>
-  </tr>
-  <tr>
-    <td valign="top"><strong>Practice offline.</strong> <strong>Practice with Bots</strong> starts a round on Oasis, Goldrush, Radar, Battery, Fuel Dump or Rail Gun with 5, 9 or 15 bots. No network needed.</td>
-    <td valign="top"><strong>On your Mac too.</strong> The same engine builds as a native Apple silicon Mac app that plays on the same servers.</td>
-  </tr>
-</table>
+> **ETPad is an early preview.** It installs and plays on a physical iPad Pro,
+> with bot rounds and public servers. Long sessions, every controller family,
+> keyboard and trackpad still need more testing on real hardware.
+> [Tell us how it goes.](https://github.com/chrissotraidis/etpad/issues/new/choose)
 
 ## Get ETPad
 
 You need an iPad on iPadOS 16 or later. ETPad needs Wolfenstein: Enemy Territory's
-original data files, which Splash Damage gives away for free: on first launch,
+original data files, which Splash Damage gives away for free. On first launch,
 tap **Download Free Game Data** and ETPad fetches and verifies them for you. If
 you already have `pak0.pk3`, `pak1.pk3` and `pak2.pk3`, you can import them
 from Files instead.
 
-<details open>
-<summary><strong>Download the app</strong> (easiest)</summary>
+**Download the app (easiest)**
 
 1. Download `ETPad-unsigned.ipa` from the
-   [latest release](https://github.com/chrissotraidis/etpad/releases/latest).
+   [latest release](https://github.com/chrissotraidis/etpad/releases/latest) (0.1.1).
 2. Install it with a sideloading tool that signs it with your own Apple ID, such
    as [Sideloadly](https://sideloadly.io/) (Mac or Windows) or
    [AltStore](https://altstore.io/). Developers can sign it with Xcode or `devicectl`.
 3. Open ETPad, tap **Download Free Game Data**, then **Play Online** or
    **Practice with Bots**.
 
-With a free Apple ID, iPadOS stops opening sideloaded apps after seven days.
-Refresh or reinstall over the existing app; your settings and game data stay.
-
-</details>
-
-<details>
-<summary><strong>Build your own copy with PadMint</strong> (Apple silicon Mac)</summary>
+**Build your own copy with PadMint (Apple silicon Mac)**
 
 With Xcode and its iOS platform installed, plus `brew install cmake ninja xcodegen`,
 open [PadMint](https://github.com/chrissotraidis/padmint) and choose **ETPad**.
-There is no game file to pick: the game data downloads inside the app after you
-install it. PadMint builds the latest release in about 10 minutes with about
-4 GB of free space, and checks the result.
+There is no game file to pick, because the game data downloads inside the app
+after you install it. PadMint builds the latest release in about 10 minutes with
+about 4 GB of free space, and checks the result.
 
-</details>
+**Mac app.** The Apple silicon Mac app is built from source:
+`scripts/build-etpad.sh --platform macos --output build/output --zip build/output/ETPad-mac.zip`,
+then `/usr/bin/python3 scripts/prepare-game-data.py --download` fetches and
+verifies the free game data. See [building ETPad](docs/BUILDING.md#quick-start).
 
-<details>
-<summary><strong>Build from source</strong></summary>
+**Updating:** install the new version over the existing app with the same Apple ID.
+Your settings and game data stay. Deleting ETPad first also deletes its settings,
+downloaded maps and game data. With a free Apple ID, iPadOS stops opening
+sideloaded apps after seven days. Refresh or reinstall over the existing app.
 
-You need an Apple silicon Mac with full Xcode selected, about 8 GB of free space and:
+## Current status
 
-```sh
-brew install cmake ninja xcodegen
-git clone https://github.com/chrissotraidis/etpad.git
-cd etpad
+**ETPad 0.1.1** is the current release, still a preview. When iPadOS shows ETPad
+on a TV or monitor as an extended display, the game now comes up the right way up
+and fills the screen, and full screen no longer leaves the TV black.
 
-# Unsigned iPad app and IPA
-scripts/build-etpad.sh --platform device --output build/output \
-  --ipa build/output/ETPad-unsigned.ipa
-
-# Apple silicon Mac app and ZIP
-scripts/build-etpad.sh --platform macos --output build/output \
-  --zip build/output/ETPad-mac.zip
-```
-
-The script fetches pinned dependencies and checks the `libs` submodule. Sign and
-install the IPA as above. On Mac, `/usr/bin/python3 scripts/prepare-game-data.py --download`
-fetches and verifies the free game data. [BUILDING.md](docs/BUILDING.md) covers
-launching the Mac app, the iPad Simulator, optional Mac bots and the optional
-Vulkan renderer.
-
-</details>
-
-**Updating:** install the new version over the existing app. Deleting ETPad
-first also deletes its settings, downloaded maps and game data.
-
-## Controls
-
-**Touch.** The left thumb drives an invisible floating stick that appears where
-you touch; push it well past the rim to sprint. The right thumb looks. **FIRE**
-is the large red button: hold it and slide to aim while firing. Jump, Reload,
-Alt and Crouch ring FIRE, with Use, weapon Next/Prev and Prone on an outer ring.
-Score, Menu and Chat sit under **•••** at the top left, and **Back** closes ET's
-menus.
-
-**Controller.** Xbox, PlayStation and MFi controllers work everywhere, including
-ET's own menus (the left stick moves the cursor, A clicks, B goes back).
-
-| Controller | Action |
+| Area | State |
 | --- | --- |
-| Left / right stick | Move / look |
-| RT / LT | Fire / alternate fire or scope |
-| A / B / X / Y | Jump / crouch / reload / grenade |
-| LB | Use (doors, ladders, objectives) |
-| Hold RB | Quick-chat wheel: point the right stick, release to send |
-| L3 / R3 | Sprint / prone |
-| View / Menu | Scoreboard / game menu |
-| D-pad right / left | Next weapon / last weapon |
-| D-pad up / down | Class tool (syringe, pliers, smoke) / class item (health, ammo, dynamite) |
+| Physical iPad | iPad Pro 12.9" (6th gen): install, in-app data download, Oasis and Goldrush bot rounds, live server list and a public server join with map download |
+| External display | 0.1.1 on the same iPad Pro connected to a 1280×720 TV, November 2026: installed in place with data kept, opened from PadMint and played |
+| iPad Simulator | Data setup, touch menus, bot rounds through intermission, landscape and resume, public map rotations and reconnect |
+| Apple silicon Mac | Source-built app: Oasis and Goldrush bot rounds, ten minutes on a public server with a map change and reconnect |
+| Engine | ET: Legacy 2.86.2 with the built-in Legacy mod. Metal through ANGLE, optional Vulkan through MoltenVK |
+| Not yet checked on hardware | Every controller family, keyboard and trackpad, long sessions |
 
-**Keyboard and mouse.** ET's standard bindings. During play the pointer locks for
-mouse look; in menus it clicks normally.
-
-Every input works at any time. Picking up a controller or typing hides the touch
-controls, and the next touch brings them back without firing a shot. The **•••**
-menu holds match actions, Settings (touch layout, controller mapping, resolution,
-field of view, player name) and Help. [CONTROLS.md](docs/CONTROLS.md) has every
-binding and the full touch reference.
-
-## A look around
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/readme/map-download.jpg" alt="ET's own map download screen fetching a server's data pack on iPad"></td>
-    <td width="50%" valign="middle"><strong>Join any Legacy server</strong><br>First joins download the server's maps and data through ET's own downloader. Downloaded files are data only; ETPad runs just its built-in Legacy mod.<br><br><sub>Screenshots: iPad Pro 12.9-inch (6th generation) running ETPad, and the Apple silicon Mac build on a public server.</sub></td>
-  </tr>
-</table>
+See the [0.1.1 release notes](https://github.com/chrissotraidis/etpad/releases/tag/v0.1.1).
+Test procedures, logs and package audits are in [HANDOFF.md](docs/HANDOFF.md).
 
 ## Frequently asked questions
-
-### Installing
 
 <details>
 <summary><strong>Is there an App Store version?</strong></summary>
@@ -210,40 +123,69 @@ supported.
 </details>
 
 <details>
-<summary><strong>It stopped opening after a week</strong></summary>
+<summary><strong>How do the controls work?</strong></summary>
 
-Apps signed with a free Apple ID expire after seven days. Refresh it in your
-sideloading tool, or install the IPA again over the existing app. A paid Apple
-Developer account signs for a year.
+**Touch.** The left thumb drives an invisible floating stick that appears where
+you touch. Push it well past the rim to sprint. The right thumb looks. **FIRE**
+is the large red button: hold it and slide to aim while firing. Jump, Reload,
+Alt and Crouch ring FIRE, with Use, weapon Next/Prev and Prone on an outer ring.
+Score, Menu and Chat sit under **•••** at the top left, and **Back** closes ET's
+menus.
+
+**Controller.** Xbox, PlayStation and MFi controllers work everywhere, including
+ET's own menus (the left stick moves the cursor, A clicks, B goes back).
+
+| Controller | Action |
+| --- | --- |
+| Left / right stick | Move / look |
+| RT / LT | Fire / alternate fire or scope |
+| A / B / X / Y | Jump / crouch / reload / grenade |
+| LB | Use (doors, ladders, objectives) |
+| Hold RB | Quick-chat wheel: point the right stick, release to send |
+| L3 / R3 | Sprint / prone |
+| View / Menu | Scoreboard / game menu |
+| D-pad right / left | Next weapon / last weapon |
+| D-pad up / down | Class tool (syringe, pliers, smoke) / class item (health, ammo, dynamite) |
+
+**Keyboard and mouse.** ET's standard bindings. During play the pointer locks for
+mouse look, and in menus it clicks normally.
+
+Every input works at any time. Picking up a controller or typing hides the touch
+controls, and the next touch brings them back without firing a shot. The **•••**
+menu holds match actions, Settings (touch layout, controller mapping, resolution,
+field of view, player name) and Help. [CONTROLS.md](docs/CONTROLS.md) has every
+binding and the full touch reference.
 
 </details>
-
-### Playing
 
 <details>
 <summary><strong>Can I play online with PC players?</strong></summary>
 
 Yes, on ET: Legacy servers that run the standard Legacy mod, which is most of
-the ones listed under **Play Online**. Servers that need another mod with its own
-code (Jaymod, ETPro, N!tmod and others) can't be joined on iPad, because iPadOS
-doesn't allow apps to load downloaded code. ETPad tells you when that's the case.
+the ones listed under **Play Online**. Tap a server to join, and first joins
+download the server's maps and data through ET's own downloader. Downloaded files
+are data only, and ETPad runs just its built-in Legacy mod. Servers that need
+another mod with its own code (Jaymod, ETPro, N!tmod and others) can't be joined
+on iPad, because iPadOS doesn't allow apps to load downloaded code. ETPad tells
+you when that's the case.
 
 </details>
 
 <details>
 <summary><strong>Can I play alone?</strong></summary>
 
-Yes. **Practice with Bots** starts an offline round with 5, 9 or 15 bots on six
-classic maps. You can also host a game for your local network from ET's own menu.
+Yes. **Practice with Bots** starts an offline round on Oasis, Goldrush, Radar,
+Battery, Fuel Dump or Rail Gun with 5, 9 or 15 bots. No network is needed. You
+can also host a game for your local network from ET's own menu.
 
 </details>
 
 <details>
 <summary><strong>Does it work with an external display?</strong></summary>
 
-The game follows its window to a connected display and uses that screen's
-resolution, the same approach the other Pad ports use. It hasn't been checked
-with a physical monitor yet; reports are welcome.
+Yes. The game follows its window to a connected display and uses that screen's
+resolution, the same approach the other Pad ports use. ETPad 0.1.1 was played on
+an iPad Pro connected to a 1280×720 TV. Reports from other displays are welcome.
 
 </details>
 
@@ -253,20 +195,6 @@ with a physical monitor yet; reports are welcome.
 ET's engine runs natively on ARM64 and renders through ANGLE to Metal. An
 optional Vulkan → MoltenVK → Metal renderer also works. Measurements and their
 limits are in [PERFORMANCE.md](docs/PERFORMANCE.md).
-
-</details>
-
-### Problems and the project
-
-<details>
-<summary><strong>Something went wrong. What should I send?</strong></summary>
-
-Open **••• → Help → Report a Problem**. ETPad prepares your description with
-device information and a short log for you to review, then you share it; nothing
-is sent automatically. Attach it to a
-[bug report](https://github.com/chrissotraidis/etpad/issues/new/choose). If the
-problem also happens in desktop ET: Legacy, report it to
-[ET: Legacy](https://github.com/etlegacy/etlegacy/issues) as well.
 
 </details>
 
@@ -295,84 +223,55 @@ GoldenPad and SunPad components.
 <summary><strong>Was AI used to make it?</strong></summary>
 
 Yes. ETPad uses substantial AI assistance for code, tests, documentation,
-debugging and maintenance. There is no audited percentage of AI-generated code;
-build, test and device-acceptance records state what has actually been checked.
+debugging and maintenance. There is no audited percentage of AI-generated code.
+Build, test and device-acceptance records state what has actually been checked.
 This describes ETPad's workflow, not the authorship of ET: Legacy, Enemy
 Territory or its other upstream projects.
 
 </details>
 
-## Status
+## Report a problem
 
-| Area | State |
-| --- | --- |
-| Physical iPad | iPad Pro 12.9" (6th gen): install, in-app data download, Oasis and Goldrush bot rounds, live server list and a public server join with map download |
-| iPad Simulator | Data setup, touch menus, bot rounds through intermission, landscape and resume, public map rotations and reconnect |
-| Apple silicon Mac | Source-built app: Oasis and Goldrush bot rounds, ten minutes on a public server with a map change and reconnect |
-| Engine | ET: Legacy 2.86.2 with the built-in Legacy mod; Metal through ANGLE, optional Vulkan through MoltenVK |
-| Not yet checked on hardware | Every controller family, keyboard and trackpad, external displays, long sessions |
+Open **••• → Help → Report a Problem**. ETPad prepares your description with
+device information and a short log for you to review, then you share it.
+Nothing is sent automatically. Attach it to a
+[bug report](https://github.com/chrissotraidis/etpad/issues/new/choose) with your
+iPad model, iPadOS version, how you were playing, what happened and a screenshot.
+If the problem also happens in desktop ET: Legacy, report it to
+[ET: Legacy](https://github.com/etlegacy/etlegacy/issues) as well.
 
-Test procedures, logs and package audits are in [HANDOFF.md](docs/HANDOFF.md).
+Keep game files, saves and credentials out of issues, and follow
+[SECURITY.md](SECURITY.md) for security-sensitive reports.
 
-## Contributing
+## Build and contribute
 
-The most useful help right now is reports from real iPads: model, iPadOS
-version, how you were playing, what happened, and a screenshot or the report
-from **Report a Problem**. Use the
-[issue forms](https://github.com/chrissotraidis/etpad/issues/new/choose) or say
-hello on [Discord](https://discord.gg/xwHfUD2bxW). Keep game files, saves and
-credentials out of issues, and follow [SECURITY.md](SECURITY.md) for
-security-sensitive reports.
-
-<details>
-<summary><strong>Developer notes</strong></summary>
-
-Run builds serially from the repository root. The iPad Simulator app builds with
-`scripts/build-etpad.sh --platform simulator --output build/output`, and
-[`scripts/sim.sh`](scripts/sim.sh) drives one reserved Simulator; never run the
-Mac game and the Simulator together. See [SIMULATOR.md](docs/SIMULATOR.md).
-
-The read-only [`check-apple-package.py`](scripts/check-apple-package.py) audits
-architectures, dependencies, runtime paths, signatures and the media boundary of
-every export. Upstream engine development follows ET: Legacy's
+Development uses an Apple silicon Mac with full Xcode selected, about 8 GB of free
+space, and `brew install cmake ninja xcodegen`. `scripts/build-etpad.sh` builds
+the iPad IPA, the iPad Simulator app and the Mac app, and fetches pinned
+dependencies. Run builds serially, and never run the Mac game and the Simulator
+together. Upstream engine development follows ET: Legacy's
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
-| Guide | Contents |
-| --- | --- |
-| [Building](docs/BUILDING.md) | Build and launch commands, bots, optional Vulkan, package audit |
-| [Controls](docs/CONTROLS.md) · [UI design](docs/UI-DESIGN.md) | Bindings, touch and menu behavior, layouts |
-| [Game data](docs/GAME_DATA.md) | Official source, SHA-256 pins and EULA |
-| [Performance](docs/PERFORMANCE.md) | Profiling method and measurements |
-| [Handoff](docs/HANDOFF.md) | Acceptance, evidence and open gates |
-| [Releasing](docs/RELEASING.md) | Release checklist, PadMint recipe and player check |
-| [Decisions](docs/DECISIONS.md) · [Goal](docs/GOAL.md) | Architecture, provenance and requirements |
+[Build instructions](docs/BUILDING.md) · [Simulator](docs/SIMULATOR.md) ·
+[Controls](docs/CONTROLS.md) · [UI design](docs/UI-DESIGN.md) ·
+[Game data](docs/GAME_DATA.md) · [Performance](docs/PERFORMANCE.md) ·
+[Handoff](docs/HANDOFF.md) · [Releasing](docs/RELEASING.md) ·
+[Decisions](docs/DECISIONS.md) · [Goal](docs/GOAL.md)
 
-| Path | Purpose |
-| --- | --- |
-| `apple/ios/Host/` | iPad app: launcher, server browser, touch controls, settings and data setup |
-| `apple/ios/`, `apple/macos/`, `apple/shared/` | Engine platform layers, renderer glue and shared input |
-| `src/`, `etmain/` | ET: Legacy engine and Legacy mod |
-| `scripts/` | Build, data, Simulator and package-audit tools |
-| `docs/` | Guides, evidence and decisions |
-| `padmint.json` | PadMint build recipe |
+## Community and support
 
-</details>
+[Join the Discord](https://discord.gg/xwHfUD2bxW) for help and news. It is one
+community for ETPad and its sibling projects, such as KartPad, BlueWake and
+MeleePad. The most useful help right now is reports from real iPads, through
+the [issue forms](https://github.com/chrissotraidis/etpad/issues/new/choose).
 
-## Credits and licensing
+## License
 
 ETPad builds on [ET: Legacy](https://github.com/etlegacy/etlegacy), derived from
-id Software and Splash Damage's Wolfenstein: Enemy Territory. Apple integration
-uses SDL, GL4ES, ANGLE, Omni-bot and optional MoltenVK, and adapts components
-from UTP, TribesPad, GoldenPad and SunPad, with exact provenance in
-[DECISIONS.md](docs/DECISIONS.md).
-
-Engine and mod source is GPLv3-or-later with the additional terms and exclusions
-below; see [COPYING.txt](COPYING.txt). Builds include the GPL Legacy mod pack and
-dependency notices. Wolfenstein: Enemy Territory's original game data is
-separately licensed, never included, and not relicensed by this project.
-Wolfenstein and Enemy Territory are trademarks of their respective owners.
-
-## LICENSE
+id Software and Splash Damage's Wolfenstein: Enemy Territory. Engine and mod
+source is GPLv3-or-later with the additional terms and exclusions below. See
+[COPYING.txt](COPYING.txt). Builds include the GPL Legacy mod pack and
+dependency notices, and exact provenance is in [DECISIONS.md](docs/DECISIONS.md).
 
 ### ET: Legacy
 
@@ -445,3 +344,11 @@ is claimed.
   distribute this software and its documentation for any purpose and without fee is
   hereby granted, without any conditions or restrictions. This software is provided
   "as is" without express or implied warranty.
+
+## Legal
+
+ETPad is an independent community port, not affiliated with or endorsed by the
+ET: Legacy team, Splash Damage, id Software, Bethesda or ZeniMax. Wolfenstein:
+Enemy Territory's original game data is separately licensed, never included, and
+not relicensed by this project. Wolfenstein and Enemy Territory are trademarks
+of their respective owners.

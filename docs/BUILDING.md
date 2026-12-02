@@ -2,6 +2,62 @@
 
 Experimental macOS and iOS builds. Xcode 26.6, Apple arm64, CMake and Ninja. All commands run from this repository.
 
+## Quick start
+
+You need an Apple silicon Mac with full Xcode selected, about 8 GB of free space and:
+
+```sh
+brew install cmake ninja xcodegen
+git clone https://github.com/chrissotraidis/etpad.git
+cd etpad
+
+# Unsigned iPad app and IPA
+scripts/build-etpad.sh --platform device --output build/output \
+  --ipa build/output/ETPad-unsigned.ipa
+
+# Apple silicon Mac app and ZIP
+scripts/build-etpad.sh --platform macos --output build/output \
+  --zip build/output/ETPad-mac.zip
+```
+
+The script fetches pinned dependencies and checks the `libs` submodule. Sign and
+install the IPA with Sideloadly, AltStore, Xcode or `devicectl`. On Mac,
+`/usr/bin/python3 scripts/prepare-game-data.py --download` fetches and verifies
+the free game data. The sections below cover launching the Mac app, the iPad
+Simulator, optional Mac bots and the optional Vulkan renderer.
+
+Run builds serially from the repository root. The iPad Simulator app builds with
+`scripts/build-etpad.sh --platform simulator --output build/output`, and
+[`scripts/sim.sh`](../scripts/sim.sh) drives one reserved Simulator. Never run the
+Mac game and the Simulator together. See [SIMULATOR.md](SIMULATOR.md). The
+read-only [`check-apple-package.py`](../scripts/check-apple-package.py) audits
+architectures, dependencies, runtime paths, signatures and the media boundary of
+every export ([package audit](#read-only-package-audit)).
+
+### Guides
+
+| Guide | Contents |
+| --- | --- |
+| [Controls](CONTROLS.md) · [UI design](UI-DESIGN.md) | Bindings, touch and menu behavior, layouts |
+| [Game data](GAME_DATA.md) | Official source, SHA-256 pins and EULA |
+| [Performance](PERFORMANCE.md) | Profiling method and measurements |
+| [Handoff](HANDOFF.md) | Acceptance, evidence and open gates |
+| [Releasing](RELEASING.md) | Release checklist, PadMint recipe and player check |
+| [Decisions](DECISIONS.md) · [Goal](GOAL.md) | Architecture, provenance and requirements |
+
+### Project map
+
+| Path | Purpose |
+| --- | --- |
+| `apple/ios/Host/` | iPad app: launcher, server browser, touch controls, settings and data setup |
+| `apple/ios/`, `apple/macos/`, `apple/shared/` | Engine platform layers, renderer glue and shared input |
+| `src/`, `etmain/` | ET: Legacy engine and Legacy mod |
+| `scripts/` | Build, data, Simulator and package-audit tools |
+| `docs/` | Guides, evidence and decisions |
+| `padmint.json` | PadMint build recipe |
+
+## Manual CMake build
+
 ```sh
 git config submodule.libs.url https://github.com/etlegacy/etlegacy-libs.git
 git submodule update --init libs
